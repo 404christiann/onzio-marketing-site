@@ -1,0 +1,97 @@
+/* The diff card's pattern is adapted from Beautiful UI (beautifului.dev, MIT, (c) 2026 Shane Levine). */
+
+.stage {
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-btn: 10px; --radius-pill: 9999px;
+  --shadow-xs: 0 1px 2px rgb(16 24 64 / 0.06);
+  --shadow-sm: 0 2px 8px rgb(16 24 64 / 0.06), 0 1px 2px rgb(16 24 64 / 0.05);
+  --shadow-md: 0 6px 22px rgb(16 24 64 / 0.09), 0 2px 6px rgb(16 24 64 / 0.04);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-press: 120ms; --dur-hover: 180ms;
+  --ink: hsl(var(--foreground)); --quiet: hsl(var(--muted-foreground)); --faint: hsl(var(--muted-foreground) / 0.7); --hair: hsl(var(--border)); --fill: hsl(var(--secondary)); --surface: hsl(var(--card));
+  --black: #0d0d0f; --black-hover: #2a2b30; --saved: #0b7a43; --saved-ink: #fff; /* White on --saved is 5.4:1. */
+  --was: hsl(0 80% 55% / 0.08); --was-line: hsl(0 55% 45% / 0.55); --now: hsl(140 60% 42% / 0.13);
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.stage :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+/* Hover and state colors are layers under the label that fade by opacity, so no background is animated. */
+:is(.startOver, .chip, .cancel, .apply, .send, .thinkHead, .follow button) { position: relative; isolation: isolate; }
+:is(.startOver, .chip, .cancel, .apply, .send, .thinkHead, .follow button)::before, .apply::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+
+.card { flex: none; overflow: hidden; border: 1px solid var(--hair); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); line-height: 24px; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+@starting-style { .card { opacity: 0; transform: translateY(12px); } }
+.cardHead { padding: 12px 16px; }
+.cardTitle { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cardSub { color: var(--quiet); font-size: 14px; line-height: 20px; text-wrap: pretty; }
+.changes { margin: 0; padding: 0; list-style: none; }
+.change { border-top: 1px solid var(--hair); transition: opacity 240ms var(--ease-out) calc(120ms + var(--i) * 110ms), transform 240ms var(--ease-out) calc(120ms + var(--i) * 110ms); }
+@starting-style { .change { opacity: 0; transform: translateY(6px); } }
+.changeRow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 52px; padding: 6px 16px; cursor: pointer; }
+.card[data-applied] .changeRow { cursor: default; }
+
+.box { position: relative; display: grid; flex: none; place-items: center; width: 18px; height: 18px; }
+.box input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 1.5px solid hsl(var(--muted-foreground) / 0.55); border-radius: 5px; background: var(--surface); cursor: inherit; appearance: none; transition: border-color var(--dur-hover) var(--ease-out); }
+.box input:checked { border-color: var(--black); background: var(--black); }
+.box input:disabled { cursor: default; }
+.box svg { position: relative; color: #fff; opacity: 0; transform: scale(0.7); pointer-events: none; transition: opacity 140ms var(--ease-out), transform 160ms var(--ease-spring); }
+.box input:checked + svg { opacity: 1; transform: none; }
+.card[data-applied] .box input:checked { border-color: var(--quiet); background: var(--quiet); }
+
+.tile { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--fill); color: var(--quiet); }
+.crestLogo { width: 24px; height: 24px; object-fit: contain; }
+.crest { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-pill); color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; }
+.changeText { display: grid; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.changeText b { font-weight: 600; }
+.changeText span { color: var(--quiet); font-size: 14px; line-height: 20px; }
+.changeValue { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 6px; max-width: 100%; margin-left: auto; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; text-align: right; }
+.changeValue :is(del, ins) { position: relative; isolation: isolate; padding: 1px 7px; border-radius: var(--radius-xs); font-size: 14px; line-height: 22px; }
+.changeValue :is(del, ins)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transition: opacity var(--dur-hover) var(--ease-out); }
+.changeValue del { color: var(--quiet); text-decoration: line-through; text-decoration-color: var(--was-line); }
+.changeValue del::before { background: var(--was); }
+.changeValue ins { color: var(--ink); font-weight: 600; text-decoration: none; }
+.changeValue ins::before { background: var(--now); }
+.changeText, .tile, .changeValue { transition: opacity var(--dur-hover) var(--ease-out); }
+.change[data-off] :is(.changeText, .tile, .changeValue) { opacity: 0.45; }
+.change[data-off] .changeValue :is(del, ins)::before { opacity: 0; }
+@container (max-width: 400px) {
+  .changeValue { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; }
+}
+
+.cardFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 16px; border-top: 1px solid var(--hair); }
+.tally { color: var(--quiet); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.cardButtons { display: flex; gap: 8px; margin-left: auto; }
+.cancel, .apply { max-width: 100%; min-height: 40px; padding-inline: 16px; border-radius: var(--radius-btn); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-hover) var(--ease-out); }
+.cancel { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-weight: 500; }
+.cancel::before { border-radius: calc(var(--radius-btn) - 1px); background: hsl(var(--accent)); }
+.apply { display: inline-grid; place-items: center; min-width: 96px; border: 0; background: var(--black); color: #fff; font-weight: 600; white-space: nowrap; }
+.apply::before { background: var(--black-hover); }
+.apply::after { background: var(--saved); }
+.apply:disabled { opacity: 0.35; cursor: default; }
+.face { display: inline-flex; grid-area: 1 / 1; align-items: center; gap: 8px; transition: opacity var(--dur-hover) var(--ease-out); }
+.face svg { flex: none; }
+.face[data-face="done"] { color: var(--saved-ink); }
+.face[data-face="done"], .apply[data-done] .face { opacity: 0; }
+.apply[data-done] .face[data-face="done"], .apply[data-done]::after { opacity: 1; }
+.cancel:active, .apply:enabled:active { transform: scale(0.97); }
+
+/* An answer shown finished at once (a new question mid-answer, or reduced motion) skips every entrance. */
+.turn[data-instant] :is(.user, .think, .trace, .step, .change, .card, .actions, .follow, .spinner, .stepMark i, .stepLabel > span) { transition: none; }
+
+/* Hover only for a mouse: on touch, hover sticks after a tap, so a finger gets the press alone. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.startOver:enabled, .chip, .cancel, .apply:enabled, button.thinkHead, .follow button):hover::before { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .card { line-height: 22px; }
+  .cardHead { padding: 10px 14px; }
+  .changeRow { gap: 2px 10px; min-height: 48px; padding: 6px 14px; }
+  .changeText span, .cardSub, .tally { font-size: 13px; line-height: 18px; }
+  .changeValue :is(del, ins) { font-size: 13px; line-height: 20px; }
+  .cardFoot { padding: 8px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cancel:active, .apply:active { transform: none; }
+  @starting-style { .card, .change { transform: none; } }
+}

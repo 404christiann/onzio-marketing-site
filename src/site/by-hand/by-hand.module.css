@@ -1,0 +1,12 @@
+.byHand { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 64px; align-items: center; }
+.text { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.shot { min-width: 0; }
+
+.points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.points li { display: flex; align-items: flex-start; gap: 12px; font: 500 17px / 24px var(--site-font); }
+.points svg { flex: none; margin-top: 2px; padding: 3px; box-sizing: content-box; border-radius: 50%; color: #fff; background: var(--site-action); }
+.also { margin: 0; color: var(--site-muted); font: 400 16px / 24px var(--site-font); text-wrap: pretty; }
+
+@media (max-width: 1079px) {
+  .byHand { grid-template-columns: minmax(0, 1fr); }
+}

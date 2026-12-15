@@ -1,0 +1,4 @@
+.box { position: absolute; inset: 0; display: block; }
+/* The body scales about the ball's centre in the render (49.99%, 49.25%). */
+.body { position: absolute; inset: 0; display: block; transform-origin: 49.99% 49.25%; }
+.dot { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 50%; transform: scale(0); }

@@ -1,0 +1,20 @@
+.slot {
+  --foreground: 220 9% 14%;
+  --muted-foreground: 220 5% 40%;
+  --border: 220 10% 88%;
+  --secondary: 240 8% 94%;
+  --card: 0 0% 100%;
+  --ring: 224 76% 48%;
+  --primary: 224 76% 48%;
+  --accent: 220 10% 92%;
+  --ios-green: #34c759;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --font-ui: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: hsl(var(--foreground));
+  font-family: var(--font-ui);
+  letter-spacing: normal;
+}

@@ -1,0 +1,25 @@
+.card {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; min-height: 620px; padding: 56px 56px 0;
+  overflow: hidden; border-radius: 40px; color: #fff; background: linear-gradient(165deg, #10904f 0%, #0b6b3b 42%, #053d22 100%);
+}
+.text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 56px; }
+.h2 { margin: 0; font: 500 48px / 53px var(--site-font); text-wrap: balance; }
+.lede { max-width: 34em; margin: 0; color: rgb(255 255 255 / .9); font: 400 19px / 29px var(--site-font); text-wrap: pretty; }
+.beats { display: grid; gap: 14px; margin: 4px 0 8px; padding: 0 0 0 22px; list-style: disc; }
+.beats li { padding-left: 4px; font: 400 17px / 25px var(--site-font); color: rgb(255 255 255 / .9); }
+.beats li::marker { color: rgb(255 255 255 / .7); font-size: 1.1em; }
+.beats b { color: #fff; font-weight: 600; }
+.visual { display: flex; align-items: flex-end; min-width: 0; }
+.phone { width: 100%; }
+
+@media (max-width: 1079px) {
+  .card { grid-template-columns: minmax(0, 1fr); padding: 40px 32px 0; }
+  .text { padding-bottom: 0; }
+  .visual { justify-content: center; }
+  .phone { max-width: 400px; }
+}
+@media (max-width: 639px) {
+  .card { min-height: 0; padding: 32px 24px 0; border-radius: 32px; }
+  .h2 { font-size: 32px; line-height: 35px; }
+  .lede { font-size: 17px; line-height: 26px; }
+}

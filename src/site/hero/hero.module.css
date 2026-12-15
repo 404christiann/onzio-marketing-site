@@ -1,0 +1,42 @@
+.hero {
+  position: relative; overflow: clip; display: grid; place-items: center;
+  padding: 72px 0 48px; background: #fff; text-align: center;
+}
+.inner { display: flex; flex-direction: column; align-items: center; width: min(1200px, calc(100% - 2 * var(--site-gutter))); }
+.mark { margin: 0 0 36px; color: var(--site-ink); font: 400 22px / 1 var(--site-font); letter-spacing: -0.03em; white-space: nowrap; }
+.mark b { font-weight: 700; }
+.mark span { color: var(--site-muted); }
+.h1 { max-width: 12.5em; margin: 0; color: var(--site-ink); font: 700 clamp(42px, 7.2vw, 112px) / 1.02 var(--site-font); letter-spacing: -0.02em; text-wrap: balance; }
+.body { max-width: 36em; margin: 32px 0 0; color: var(--site-muted); font: 400 20px / 30px var(--site-font); text-wrap: pretty; }
+
+@media (max-width: 639px) {
+  .hero { padding: 48px 0 32px; }
+  .mark { margin-bottom: 28px; font-size: 19px; }
+  .body { margin-top: 24px; font-size: 17px; line-height: 26px; }
+}
+
+.w { display: inline-block; }
+.tail { display: inline-block; white-space: nowrap; }
+/* The gradient only paints inside the box, so the box reaches .16em below the line for descenders (the g in "league"), and gives the space back. */
+.lastWord { position: relative; display: inline-block; padding-bottom: .16em; margin-bottom: -.16em; background: linear-gradient(115deg, #087a41 0%, #14a854 45%, #46cc62 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lastWord::after { content: attr(data-text); position: absolute; inset: 0; color: var(--site-ink); opacity: 0; pointer-events: none; }
+.slot { position: relative; display: inline-block; width: 1.15em; height: 1.15em; margin-left: .04em; vertical-align: -.19em; }
+/* The trophy's slot is a 1em square. Its base's bottom is 94.4% down its box, so the slot drops .056em to stand it on
+   the baseline. */
+.trophySlot { width: 1em; height: 1em; margin-left: .02em; vertical-align: -.056em; }
+.trophySlot .badge { right: -.04em; top: .02em; }
+.mover, .bob { position: absolute; inset: 0; }
+.cell { position: absolute; inset: 0; }
+.badge {
+  position: absolute; right: .01em; top: .05em; display: grid; place-items: center; width: .32em; height: .32em;
+  border-radius: 50%; color: #fff; background: #5dc63e;
+}
+.badge svg { width: .19em; height: .19em; }
+/* Phosphor's bold check, thickened with a matching stroke. */
+.badge svg path { stroke: currentColor; stroke-width: 14; stroke-linejoin: round; }
+.bit { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; background: var(--c); opacity: 0; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .mascotHero:not([data-played]) :is(.mark, .w, .mover, .badge, .body) { opacity: 0; }
+  .mascotHero:not([data-played]) .lastWord::after { opacity: 1; }
+}

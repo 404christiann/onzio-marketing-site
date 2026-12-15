@@ -1,0 +1,9 @@
+.column { max-width: 720px; padding-block: 96px 120px; color: var(--site-muted); font: 400 18px / 28px var(--site-font); }
+.column h1 { margin: 0 0 28px; color: var(--site-ink); font: 600 clamp(36px, 5vw, 52px) / 1.05 var(--site-font); letter-spacing: -0.02em; text-wrap: balance; }
+.column p { margin: 0 0 18px; text-wrap: pretty; }
+.column strong { color: var(--site-ink); font-weight: 600; }
+.column a:not([data-variant]) { color: var(--site-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .column { padding-block: 56px 80px; font-size: 17px; line-height: 26px; }
+}

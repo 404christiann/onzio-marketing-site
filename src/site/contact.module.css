@@ -1,0 +1,36 @@
+.contact { scroll-margin-top: 64px; }
+.panel { padding: 104px var(--site-gutter) 112px; border-radius: 64px 64px 0 0; background: var(--site-surface); }
+.inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 56px; align-items: center;
+  width: min(1136px, 100%); margin-inline: auto;
+}
+.body { max-width: 480px; margin-top: 20px; }
+.card { max-width: none; margin: 0; }
+
+/* The two stand on one ground line at the bottom of the stage: the trophy's contact point is 94.4% down its box, the
+   ball's 83.6%. The ball is drawn a touch smaller than the trophy and tucked in beside it. */
+.stage {
+  --t: clamp(210px, 23vw, 300px);
+  --b: calc(var(--t) * .846);
+  display: flex; align-items: flex-end;
+  margin-top: 48px; padding-bottom: 20px;
+}
+.trophyCell { display: block; flex: none; width: var(--t); height: var(--t); margin-bottom: calc(var(--t) * -.056); }
+.ballCell { display: block; flex: none; width: var(--b); height: var(--b); margin-left: calc(var(--t) * -.16); margin-bottom: calc(var(--b) * -.164); }
+.mover { display: block; width: 100%; height: 100%; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage:not([data-played]) .trophyCell, .stage:not([data-played]) .mover { opacity: 0; }
+}
+
+@media (max-width: 899px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .intro { text-align: center; }
+  .body { margin-inline: auto; }
+  .stage { --t: 200px; justify-content: center; margin-top: 32px; }
+}
+
+@media (max-width: 639px) {
+  .panel { padding: 80px var(--site-gutter) 88px; border-radius: 40px 40px 0 0; }
+  .stage { --t: 170px; }
+}

@@ -1,0 +1,107 @@
+.section { --ink: var(--site-ink); --soft: #5f665d; --track: #eef1ec; --fillc: rgb(11 122 67 / .16); --ease: cubic-bezier(.45, 0, .55, 1); padding-top: 24px; }
+.wrap { width: min(1200px, calc(100% - 2 * var(--site-gutter))); margin-inline: auto; }
+.h2 { max-width: 560px; margin: 0; font: 500 48px / 53px var(--site-font); letter-spacing: 0; text-wrap: balance; }
+
+.scene { position: relative; grid-area: 1 / 1; animation: sceneIn 420ms cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes sceneIn { from { opacity: 0; transform: scale(.985); } }
+.fill { position: absolute; inset: 0; display: grid; align-content: end; }
+
+.duo { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 640px); justify-content: space-between; align-items: start; gap: 48px; margin-top: 8px; }
+.duoText { position: sticky; top: 160px; }
+.duoText .h2 { margin: 0; }
+.duoLines { display: grid; margin-top: 24px; }
+.duoLine { grid-area: 1 / 1; max-width: 360px; margin: 0; color: var(--soft); font: 400 24px / 30px var(--site-font); text-wrap: pretty; animation: dissolve 260ms ease-out 140ms both; }
+.duoLine[data-leaving] { animation: fadeAway 140ms ease-in both; }
+@media (min-width: 900px) { .duo .cardTitle { display: none; } }
+.duoStage { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+
+.track { --pop: linear-gradient(120deg, #1fcf6d 0%, #4fe08a 52%, #a8f27a 100%); position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 8px; width: 100%; }
+.trackInd {
+  position: absolute; top: 0; left: 0; width: var(--iw, 0); height: var(--ih, 0); border-radius: 999px; pointer-events: none;
+  transform: translate(var(--ix, 0), var(--iy, 0));
+}
+.trackInd {
+  z-index: 1; background: var(--pop); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35);
+  transition: transform 380ms cubic-bezier(.65, 0, .35, 1), width 380ms cubic-bezier(.65, 0, .35, 1), height 380ms cubic-bezier(.65, 0, .35, 1);
+}
+.trackCell { position: relative; display: grid; min-width: 0; }
+.trackTab {
+  position: relative; z-index: 2; min-width: 0; height: 44px; padding: 0 12px; overflow: hidden; border: 0; border-radius: 999px; background: none; color: var(--soft);
+  font: 500 14px / 1 var(--site-font); white-space: nowrap; text-overflow: ellipsis; cursor: pointer; transition: color 250ms ease-in-out, transform 120ms ease;
+}
+.trackCell::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 999px; background: var(--track); transition: background-color 180ms ease; }
+.trackTab[aria-selected="true"] { color: var(--ink); font-weight: 600; transition-delay: 80ms; }
+.trackTab:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .trackTab[aria-selected="false"]:hover { color: var(--ink); }
+  .trackCell:hover::before { background: #e1e7de; }
+}
+
+.card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: max(600px, min(840px, calc(100svh - 170px)));
+  margin-top: 28px; padding: 30px 24px 24px; box-sizing: border-box; overflow: hidden; border-radius: 40px; color: var(--ink); text-align: left;
+  transition: color 480ms ease;
+}
+.card[data-tone="night"] { color: #fff; }
+.cardTone { position: absolute; inset: 0; z-index: -1; opacity: 0; background-size: 100% 130%; background-position: 50% 0; transition: opacity 480ms cubic-bezier(.33, 1, .68, 1), background-position 1200ms cubic-bezier(.33, 1, .68, 1); }
+.cardTone[data-on] { opacity: 1; }
+.cardTone[data-tone="grass"] { background-image: radial-gradient(549% 118% at 50% 100%, #e3f5e8 14%, #3bd85e 96%); }
+.cardTone[data-tone="night"] { background-image: radial-gradient(120% 95% at 15% 0%, #1fae5c 0%, #0c7a42 30%, #064a28 62%, #021a0e 100%); }
+.cardTone[data-tone="lime"] { background-image: radial-gradient(549% 118% at 50% 100%, #eaf5e3 14%, #d4f23c 96%); }
+@media (hover: hover) and (pointer: fine) { .card:hover .cardTone { background-position: 50% 100%; } }
+
+/* The new job's picture dissolves in on top while the old one stays whole underneath, so the window never dims or shows
+   through. The words can't overlap, so the old ones leave first and the new ones come in after. */
+.layers { display: grid; flex: 1; min-height: 0; }
+.layer { position: relative; z-index: 1; display: flex; flex-direction: column; grid-area: 1 / 1; min-height: 0; }
+.layer[data-leaving] { z-index: 0; pointer-events: none; }
+.layer:not([data-leaving]) .photo { animation: dissolve 480ms cubic-bezier(.33, 1, .68, 1) both; }
+.layer:not([data-leaving]) .cardHead { animation: dissolve 260ms ease-out 140ms both; }
+.layer[data-leaving] .cardHead { animation: fadeAway 140ms ease-in both; }
+@keyframes dissolve { from { opacity: 0; } }
+@keyframes fadeAway { to { opacity: 0; } }
+
+.cardHead { flex: none; }
+.cardLabel { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 17px / 24px var(--site-font); }
+.cardDot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(157deg, #2fd17d 0%, #0b7a43 70%, #053d22 120%); }
+.card[data-tone="night"] .cardDot { background: linear-gradient(157deg, #b8f5cf 0%, #4fd98b 100%); }
+.cardTitle { max-width: 460px; min-height: 58px; margin: 12px 0 0; font: 400 24px / 28.8px var(--site-font); letter-spacing: 0; text-wrap: balance; }
+.photo { position: relative; display: grid; flex: 1; min-height: 0; margin-top: 22px; overflow: hidden; border-radius: 24px; }
+.photo > .scene > :first-child { inset: 0; }
+.photo > .scene { animation: none; }
+.photo .fill { align-content: start; }
+
+/* A dot per job. The dots are a mouse shortcut; the tabs above are the way in for keyboards and screen readers. */
+.controls { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 24px; }
+.dots { display: flex; align-items: center; gap: 6px; height: 16px; }
+.dots button {
+  position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: #d3e4d8; cursor: pointer;
+  transition: width 420ms cubic-bezier(.2, .9, .2, 1), background-color 150ms ease;
+}
+.dots button::after { content: ""; position: absolute; inset: -8px -3px; }
+.dots button[data-on] { width: 58px; overflow: hidden; }
+.dots i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0b7a43, #1fcf6d 60%, #6ee27f); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.dots button:not([data-on]) i { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .dots button:not([data-on]):hover { width: 12px; background: #9cc8aa; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene { animation: none; }
+  .trackInd, .trackTab, .trackCell::before, .card, .cardTone, .dots button { transition: none !important; }
+  .layer .cardHead, .layer .photo, .duoLine { animation: none !important; }
+  .layer[data-leaving], .duoLine[data-leaving] { display: none; }
+}
+
+@media (max-width: 899px) {
+  .h2 { font-size: 36px; line-height: 41px; }
+  .duo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .duoText { position: static; }
+  .duoLines { display: none; }
+  .duoStage { align-items: stretch; }
+  .track { display: flex; flex-wrap: nowrap; width: auto; margin: 0 calc(-1 * var(--site-gutter)); padding: 2px var(--site-gutter); overflow-x: auto; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .trackCell { flex: none; }
+  .card { width: 100%; height: auto; margin-top: 20px; padding: 22px 16px 16px; border-radius: 32px; }
+  .cardTitle { min-height: 0; font-size: 20px; line-height: 26px; }
+  .photo { flex: none; height: max(440px, calc(100svh - 230px)); margin-top: 16px; border-radius: 20px; }
+  .controls { flex-direction: column; }
+}
