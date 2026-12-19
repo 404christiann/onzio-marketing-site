@@ -140,7 +140,7 @@ export function ChatStage({ dict, audience = "team" }: { dict: AssistantDictiona
   const showStartOver = !still && (!playing || resting);
 
   return (
-    <div className={s.panel} ref={rootRef} data-started={started || undefined} data-paused={!playing || undefined}>
+    <div className={s.panel} ref={rootRef} data-started={started || undefined} data-paused={!playing || undefined} data-still={still || undefined}>
       <div className={s.header}>
         <p className={s.title}><b>{dict.title}</b><CaretDown size={16} aria-hidden="true" /></p>
         {still ? null : (

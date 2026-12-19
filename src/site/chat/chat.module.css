@@ -47,6 +47,14 @@
 .startOver[data-shown] { opacity: 1; transform: none; pointer-events: auto; }
 .playPause { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--fill); color: var(--ink); cursor: pointer; touch-action: manipulation; transition: transform 120ms var(--ease), background-color 120ms; }
 .playPause:active, .startOver:active { transform: scale(.94); }
+/* On a touchscreen a playing chat is a demo to watch, so a swipe anywhere on it scrolls the page. Only play/pause and
+   Start over take taps (.startOver sets its own pointer-events), and the script still scrolls the thread itself. Paused,
+   the chat takes touches again, so the thread scrolls back and the card's controls work. Coarse rather than hover: none,
+   since some Android phones report hover. */
+@media (pointer: coarse) {
+  .panel:not([data-paused]), .panel[data-still] { pointer-events: none; }
+  .playPause { pointer-events: auto; }
+}
 
 .home { position: absolute; inset: auto 20px calc(92px + var(--lift)); display: flex; flex-direction: column; align-items: center; gap: 14px; transition: opacity 260ms var(--ease), transform 680ms cubic-bezier(.32, .72, 0, 1), filter 260ms var(--ease); }
 .panel[data-started] .home { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(4px); pointer-events: none; }
