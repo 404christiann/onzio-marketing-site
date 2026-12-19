@@ -140,7 +140,7 @@ export function ChatStage({ dict, audience = "team" }: { dict: AssistantDictiona
   const showStartOver = !still && (!playing || resting);
 
   return (
-    <div className={s.panel} ref={rootRef} data-started={started || undefined} data-paused={!playing || undefined}>
+    <div className={s.panel} ref={rootRef} data-started={started || undefined} data-paused={!playing || undefined} data-still={still || undefined}>
       <div className={s.header}>
         <p className={s.title}><b>{dict.title}</b><CaretDown size={16} aria-hidden="true" /></p>
         {still ? null : (
@@ -160,7 +160,7 @@ export function ChatStage({ dict, audience = "team" }: { dict: AssistantDictiona
         <h3 className={s.greeting}>{dict.greeting}</h3>
       </div>
 
-      <div className={s.thread} ref={log} role="log" aria-live="polite" aria-label={`${dict.title}, ${script.name}`} tabIndex={0} onPointerDown={event => { if (event.pointerType !== "touch") pause(); }} onKeyDown={pause}>
+      <div className={s.thread} ref={log} role="log" aria-live="polite" aria-label={`${dict.title}, ${script.name}`} tabIndex={0} onPointerDown={pause} onKeyDown={pause}>
         <div className={s.turns} ref={list}>
           {turns.map(turn => {
             const q = script.questions.find(question => question.id === turn.questionId);
