@@ -1,14 +1,12 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
-import type { Marker } from "../shared/content";
 import type { Locale } from "../i18n";
-import { MarkerView } from "../marker";
 import { FormBuilderStage } from "./form-builder";
 import s from "../site.module.css";
 import h from "./by-hand.module.css";
 
 type Group = "teams" | "leagues";
 
-type Copy = { h2: string; lede: string; points: string[]; also: string; marker?: Marker };
+type Copy = { h2: string; lede: string; points: string[]; also: string };
 
 const en: Record<Group, Copy> = {
   teams: {
@@ -32,7 +30,6 @@ const en: Record<Group, Copy> = {
       "Open registration and set a deadline",
     ],
     also: "The same goes for the schedule, scores and standings.",
-    marker: { kind: "verify", note: "team registration run by a league. The platform's registration forms are built around team sites." },
   },
 };
 
@@ -59,7 +56,6 @@ const es: Record<Group, Copy> = {
       "Abre las inscripciones y pon una fecha límite",
     ],
     also: "Lo mismo para el calendario, los marcadores y las tablas.",
-    marker: { kind: "verify", note: "inscripción de equipos manejada por una liga. Los formularios de inscripción de la plataforma están hechos para sitios de equipo." },
   },
 };
 
@@ -76,7 +72,6 @@ export function ByHand({ group, locale }: { group: Group; locale: Locale }) {
           ))}
         </ul>
         <p className={h.also}>{c.also}</p>
-        {c.marker ? <MarkerView marker={c.marker} locale={locale} /> : null}
       </div>
       <div className={h.shot} data-reveal style={{ "--i": 1 } as React.CSSProperties}>
         <FormBuilderStage group={group} tone="green" />
