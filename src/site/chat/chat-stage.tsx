@@ -160,7 +160,7 @@ export function ChatStage({ dict, audience = "team" }: { dict: AssistantDictiona
         <h3 className={s.greeting}>{dict.greeting}</h3>
       </div>
 
-      <div className={s.thread} ref={log} role="log" aria-live="polite" aria-label={`${dict.title}, ${script.name}`} tabIndex={0} onPointerDown={pause} onKeyDown={pause}>
+      <div className={s.thread} ref={log} role="log" aria-live="polite" aria-label={`${dict.title}, ${script.name}`} tabIndex={0} onPointerDown={event => { if (event.pointerType !== "touch") pause(); }} onKeyDown={pause}>
         <div className={s.turns} ref={list}>
           {turns.map(turn => {
             const q = script.questions.find(question => question.id === turn.questionId);
